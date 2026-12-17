@@ -1,0 +1,27 @@
+{
+  "name": "playwright-automation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "test:ae": "playwright test --config=playwright.automation-exercise.config.ts",
+    "test:ae:headed": "npm run test:ae -- --headed",
+    "test:ae:ui": "npm run test:ae -- --ui",
+    "report:ae": "playwright show-report playwright-report/automation-exercise",
+    "allure:generate": "allure generate allure-results/automation-exercise",
+    "allure:open": "allure open --host 127.0.0.1 allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "test:ae:allure": "allure run --results-dir allure-results/automation-exercise -- playwright test --config=playwright.automation-exercise.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.14.0",
+    "typescript": "^7.0.2"
+  }
+}
